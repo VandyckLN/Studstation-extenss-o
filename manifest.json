@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Marcador de Texto e Gerador de Resumos",
+  "version": "1.3",
+  "description": "Extensão para marcar texto em páginas web e gerar resumos organizados para estudos",
+  "permissions": ["activeTab", "storage", "contextMenus", "scripting"],
+  "host_permissions": [
+    "<all_urls>",
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.deepseek.com/*",
+    "https://api.openai.com/*",
+    "https://api.anthropic.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Marcador de Texto"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["highlight-modal.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

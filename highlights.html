@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>📚 Minhas Marcações - Marcador de Texto</title>
+    <link rel="stylesheet" href="highlights.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="header-content">
+          <h1>📚 Minhas Marcações</h1>
+          <p class="subtitle">Gerencie e organize seus estudos</p>
+        </div>
+        <div class="header-actions">
+          <div class="search-container">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="🔍 Buscar marcações..."
+            />
+          </div>
+          <div class="filter-container">
+            <select id="colorFilter">
+              <option value="">Todas as cores</option>
+              <option value="yellow">Amarelo</option>
+              <option value="green">Verde</option>
+              <option value="blue">Azul</option>
+              <option value="pink">Rosa</option>
+              <option value="orange">Laranja</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📝</div>
+          <div class="stat-info">
+            <div class="stat-number" id="totalHighlights">0</div>
+            <div class="stat-label">Total de Marcações</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📖</div>
+          <div class="stat-info">
+            <div class="stat-number" id="totalWords">0</div>
+            <div class="stat-label">Palavras Marcadas</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🌐</div>
+          <div class="stat-info">
+            <div class="stat-number" id="totalSites">0</div>
+            <div class="stat-label">Sites Visitados</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📅</div>
+          <div class="stat-info">
+            <div class="stat-number" id="daysActive">0</div>
+            <div class="stat-label">Dias Ativos</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions-bar">
+        <div class="action-group">
+          <button id="selectAllBtn" class="btn btn-secondary">
+            <span class="btn-icon">☑️</span>
+            Selecionar Todos
+          </button>
+          <button id="deleteSelectedBtn" class="btn btn-danger" disabled>
+            <span class="btn-icon">🗑️</span>
+            Excluir Selecionados
+          </button>
+        </div>
+        <div class="action-group">
+          <button id="exportJsonBtn" class="btn btn-export">
+            <span class="btn-icon">📄</span>
+            Exportar JSON
+          </button>
+          <button id="exportWordBtn" class="btn btn-export">
+            <span class="btn-icon">📝</span>
+            Exportar Word
+          </button>
+          <button id="exportXmlBtn" class="btn btn-export">
+            <span class="btn-icon">🔖</span>
+            Exportar XML
+          </button>
+          <button id="generateAIPromptBtn" class="btn btn-ai">
+            <span class="btn-icon">🤖</span>
+            Gerar Prompt IA
+          </button>
+        </div>
+      </div>
+
+      <div class="highlights-container">
+        <div id="highlightsList" class="highlights-list">
+          <!-- Marcações serão carregadas aqui -->
+        </div>
+
+        <div id="emptyState" class="empty-state" style="display: none">
+          <div class="empty-icon">📚</div>
+          <h3>Nenhuma marcação encontrada</h3>
+          <p>Comece a marcar textos em páginas web para vê-los aqui!</p>
+          <button id="startHighlightingBtn" class="btn btn-primary">
+            <span class="btn-icon">✨</span>
+            Começar a Marcar
+          </button>
+        </div>
+      </div>
+
+      <div id="loadingState" class="loading-state">
+        <div class="loading-spinner"></div>
+        <p>Carregando marcações...</p>
+      </div>
+    </div>
+
+    <!-- Modal de edição -->
+    <div id="editModal" class="modal" style="display: none">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>✏️ Editar Marcação</h3>
+          <button class="close-modal" id="closeEditModalBtn">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="editText">Texto:</label>
+            <textarea id="editText" rows="3" readonly></textarea>
+          </div>
+          <div class="form-group">
+            <label for="editDefinition">Definição/Descrição:</label>
+            <textarea
+              id="editDefinition"
+              rows="4"
+              placeholder="Adicione uma definição ou descrição..."
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label for="editColor">Cor da marcação:</label>
+            <select id="editColor">
+              <option value="yellow">Amarelo</option>
+              <option value="green">Verde</option>
+              <option value="blue">Azul</option>
+              <option value="pink">Rosa</option>
+              <option value="orange">Laranja</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="saveEditBtn" class="btn btn-primary">💾 Salvar</button>
+          <button id="cancelEditBtn" class="btn btn-secondary">
+            ❌ Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+    <footer class="footer">
+      <div class="footer-content">
+        <p>© 2024 Vandyck Diniz. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+    <script src="highlights.js"></script>
+  </body>
+</html>

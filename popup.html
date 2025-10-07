@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marcador de Texto</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>📚 Marcador de Texto</h1>
+        <p class="subtitle">Organize seus estudos</p>
+      </header>
+
+      <div class="stats">
+        <div class="stat-item">
+          <span class="stat-number" id="totalHighlights">0</span>
+          <span class="stat-label">📝 Marcações</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" id="totalWords">0</span>
+          <span class="stat-label">📊 Palavras</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="toggleHighlight" class="btn btn-primary">
+          <span class="btn-icon">✨</span>
+          Ativar Marcação
+        </button>
+
+        <button id="viewHighlights" class="btn btn-secondary">
+          <span class="btn-icon">📋</span>
+          Ver Marcações
+        </button>
+
+        <button id="clearAll" class="btn btn-danger">
+          <span class="btn-icon">🗑️</span>
+          Limpar Tudo
+        </button>
+      </div>
+
+      <div class="export-section">
+        <h3>Exportar Resumos</h3>
+        <div class="export-buttons">
+          <button id="exportJSON" class="btn btn-export" data-format="json">
+            <span class="btn-icon">📄</span>
+            JSON
+          </button>
+          <button id="exportWord" class="btn btn-export" data-format="word">
+            <span class="btn-icon">📝</span>
+            Word
+          </button>
+          <button id="exportXML" class="btn btn-export" data-format="xml">
+            <span class="btn-icon">🔖</span>
+            XML
+          </button>
+        </div>
+      </div>
+
+      <div class="settings">
+        <details>
+          <summary>⚙️ Configurações</summary>
+          <div class="setting-item">
+            <label for="highlightColor">Cor do marcador:</label>
+            <select id="highlightColor">
+              <option value="yellow">Amarelo</option>
+              <option value="green">Verde</option>
+              <option value="blue">Azul</option>
+              <option value="pink">Rosa</option>
+              <option value="orange">Laranja</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <label>
+              <input type="checkbox" id="autoDefine" checked />
+              Definir palavras automaticamente
+            </label>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
